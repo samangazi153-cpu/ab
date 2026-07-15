@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Dodiya — Data, AI &amp; Digital Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C1220;
+    --panel:#131B2E;
+    --panel-2:#1A2438;
+    --line:#2A3550;
+    --fog:#8C97AE;
+    --paper:#EAEEF6;
+    --signal:#49D6C4;
+    --signal-dim:#2C7A70;
+    --amber:#F2B84B;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--signal); color:var(--ink); }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(12,18,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1100px; margin:0 auto;
+  }
+  .brand{
+    font-family:var(--mono);
+    font-size:14px;
+    letter-spacing:0.05em;
+    color:var(--signal);
+  }
+  .brand span{ color:var(--fog); }
+  .navlinks{ display:flex; gap:28px; }
+  .navlinks a{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--fog);
+    letter-spacing:0.03em;
+    transition:color 0.2s ease;
+  }
+  .navlinks a:hover{ color:var(--paper); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:110px 0 90px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.18;
+    mask-image:linear-gradient(to bottom, black, transparent 85%);
+  }
+  .hero-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:40px;
+    position:relative; z-index:2;
+  }
+  .hero-photo{
+    flex-shrink:0;
+    width:150px; height:150px;
+    border-radius:50%;
+    padding:4px;
+    background:linear-gradient(160deg, var(--signal), transparent 60%);
+    box-shadow:0 0 0 1px var(--line), 0 20px 50px rgba(73,214,196,0.12);
+  }
+  .hero-photo img{
+    width:100%; height:100%;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    background:var(--panel);
+  }
+  @media (max-width:760px){
+    .hero-top{ flex-direction:column-reverse; align-items:flex-start; }
+    .hero-photo{ width:100px; height:100px; }
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--signal);
+    letter-spacing:0.08em;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+    position:relative; z-index:2;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px; border-radius:50%;
+    background:var(--signal);
+    box-shadow:0 0 0 4px rgba(73,214,196,0.15);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 0 0 4px rgba(73,214,196,0.15); }
+    50%{ box-shadow:0 0 0 8px rgba(73,214,196,0.05); }
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(38px, 6vw, 68px);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    max-width:820px;
+    position:relative; z-index:2;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--signal);
+  }
+  .hero-sub{
+    margin-top:26px;
+    max-width:560px;
+    color:var(--fog);
+    font-size:17px;
+    position:relative; z-index:2;
+  }
+  .hero-meta{
+    margin-top:40px;
+    display:flex; flex-wrap:wrap; gap:14px;
+    position:relative; z-index:2;
+  }
+  .pill{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--paper);
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:9px 16px;
+    border-radius:100px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .pill b{ color:var(--amber); font-weight:500; }
+
+  /* signal waveform */
+  .signal-line{
+    margin-top:60px;
+    position:relative; z-index:2;
+    border-top:1px solid var(--line);
+    padding-top:20px;
+  }
+  .signal-line svg{ width:100%; height:70px; display:block; }
+  .signal-caption{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--fog);
+    letter-spacing:0.04em;
+    margin-top:10px;
+    display:flex; justify-content:space-between;
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  section{ padding:90px 0; border-bottom:1px solid var(--line); }
+  .sec-head{
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom:44px;
+  }
+  .sec-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--signal);
+    letter-spacing:0.08em;
+  }
+  .sec-title{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(26px, 3.4vw, 36px);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-body{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-body p{
+    color:var(--fog);
+    font-size:16px;
+    max-width:600px;
+  }
+  .about-body p + p{ margin-top:16px; }
+  .about-body strong{ color:var(--paper); font-weight:600; }
+
+  .stat-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px 24px;
+  }
+  .stat-card + .stat-card{ margin-top:14px; }
+  .stat-label{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--fog);
+    letter-spacing:0.05em;
+    margin-bottom:8px;
+  }
+  .stat-value{
+    font-family:var(--display);
+    font-size:20px;
+    font-weight:600;
+    color:var(--paper);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .skill-cell{
+    background:var(--panel);
+    padding:32px;
+    position:relative;
+    transition:background 0.25s ease;
+  }
+  .skill-cell:hover{ background:var(--panel-2); }
+  .skill-name{
+    font-family:var(--display);
+    font-size:20px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .skill-desc{
+    color:var(--fog);
+    font-size:14.5px;
+    max-width:340px;
+  }
+  .skill-bar{
+    margin-top:20px;
+    height:4px;
+    background:var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .skill-bar i{
+    display:block; height:100%;
+    background:linear-gradient(90deg, var(--signal-dim), var(--signal));
+    border-radius:2px;
+    transform-origin:left;
+    animation:fill 1.4s ease forwards;
+  }
+  @keyframes fill{
+    from{ transform:scaleX(0); }
+    to{ transform:scaleX(1); }
+  }
+
+  /* ---------- FOCUS / GOALS ---------- */
+  .focus-list{
+    display:flex; flex-direction:column;
+  }
+  .focus-item{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px solid var(--line);
+  }
+  .focus-item:last-child{ border-bottom:1px solid var(--line); }
+  .focus-tag{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--amber);
+    letter-spacing:0.04em;
+  }
+  .focus-text{ color:var(--fog); font-size:15.5px; max-width:600px; }
+  .focus-text strong{ color:var(--paper); font-weight:600; }
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    text-align:center;
+    padding:100px 0 120px;
+    border-bottom:none;
+  }
+  .closing h2{
+    font-family:var(--display);
+    font-size:clamp(28px, 4vw, 44px);
+    font-weight:600;
+    max-width:640px;
+    margin:0 auto 18px;
+  }
+  .closing h2 em{ font-style:normal; color:var(--signal); }
+  .closing p{
+    color:var(--fog);
+    max-width:480px;
+    margin:0 auto;
+  }
+  footer{
+    text-align:center;
+    padding:30px 0;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--fog);
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width:760px){
+    .navlinks{ display:none; }
+    .about-body{ grid-template-columns:1fr; }
+    .skill-grid{ grid-template-columns:1fr; }
+    .focus-item{ grid-template-columns:1fr; gap:6px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">MD<span>_dodiya</span></div>
+    <nav class="navlinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#focus">Focus</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">CURRENTLY BUILDING AT PROXIQH TECH AI</div>
+        <h1>Turning data into <em>decisions</em>, and ideas into <em>digital growth</em>.</h1>
+        <p class="hero-sub">I'm Mohammad Dodiya — a B.A. student at Jadar College working on AI-related projects, with a growing focus on data analysis, digital marketing, and software development.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="https://i.ibb.co/3mvPq0PG/Whats-App-Image-2026-07-15-at-12-20-30-PM.jpg" alt="Mohammad Dodiya">
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="pill">🎓 <b>B.A., Semester 4</b> — Jadar College</div>
+      <div class="pill">💼 <b>Proxiqh Tech AI</b> — AI Projects</div>
+      <div class="pill">📍 Open to opportunities in AI &amp; Data</div>
+    </div>
+
+    <div class="signal-line">
+      <svg viewBox="0 0 1000 70" preserveAspectRatio="none">
+        <path id="wavepath" d="M0,40 C60,10 120,60 180,35 C240,10 300,55 360,30 C420,8 480,50 540,32 C600,12 660,58 720,34 C780,10 840,52 900,30 C940,18 970,40 1000,28"
+          fill="none" stroke="#49D6C4" stroke-width="2" opacity="0.85"/>
+      </svg>
+      <div class="signal-caption">
+        <span>SKILL SIGNAL — DATA · AI · MARKETING · WEB</span>
+        <span>LIVE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">01 / ABOUT</span>
+      <span class="sec-title">Where I'm working from</span>
+    </div>
+    <div class="about-body">
+      <div>
+        <p>I'm currently pursuing a <strong>Bachelor of Arts (B.A.), Semester 4,</strong> at <strong>Jadar College</strong>, while working at <strong>Proxiqh Tech AI</strong>, where I contribute to AI-related projects and continuously sharpen my technical and analytical skills.</p>
+        <p>I'm passionate about technology, data, and digital innovation — I enjoy solving real-world problems through technology, and I'm always looking to learn new tools, improve my skills, and contribute to projects that create genuine impact.</p>
+      </div>
+      <div>
+        <div class="stat-card">
+          <div class="stat-label">EDUCATION</div>
+          <div class="stat-value">B.A. — Semester 4, Jadar College</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">CURRENT ROLE</div>
+          <div class="stat-value">Proxiqh Tech AI — AI Projects</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">02 / SKILLS</span>
+      <span class="sec-title">What I bring to the table</span>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-cell">
+        <div class="skill-name">Data Analysis</div>
+        <div class="skill-desc">Reading patterns in data to inform clearer, more confident decisions.</div>
+        <div class="skill-bar"><i style="width:88%;"></i></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Digital Marketing</div>
+        <div class="skill-desc">Using data-driven strategy to help brands and businesses grow.</div>
+        <div class="skill-bar"><i style="width:82%;"></i></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">Web Development</div>
+        <div class="skill-desc">Building functional, user-focused digital experiences.</div>
+        <div class="skill-bar"><i style="width:75%;"></i></div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-name">AI Software Development</div>
+        <div class="skill-desc">Contributing to AI-related projects and applied technical solutions.</div>
+        <div class="skill-bar"><i style="width:80%;"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="focus">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">03 / FOCUS</span>
+      <span class="sec-title">What I'm working toward</span>
+    </div>
+    <div class="focus-list">
+      <div class="focus-item">
+        <div class="focus-tag">MINDSET</div>
+        <div class="focus-text">I enjoy <strong>solving real-world problems</strong> through technology, and I stay curious — always learning new tools and improving my skills.</div>
+      </div>
+      <div class="focus-item">
+        <div class="focus-tag">DIRECTION</div>
+        <div class="focus-text">Building a career across <strong>Artificial Intelligence, Data Analytics, and Software Development</strong>.</div>
+      </div>
+      <div class="focus-item">
+        <div class="focus-tag">IMPACT</div>
+        <div class="focus-text">Creating <strong>impactful digital solutions</strong> and contributing to innovative, technology-driven projects.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="closing">
+    <h2>Let's build something <em>data-driven</em>.</h2>
+    <p>I'm always open to conversations about AI, data, and digital innovation — feel free to reach out.</p>
+  </div>
+</section>
+
+<footer>© 2026 Mohammad Dodiya — Data · AI · Digital Growth</footer>
+
+</body>
+</html>
